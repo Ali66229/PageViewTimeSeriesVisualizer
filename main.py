@@ -1,23 +1,14 @@
-# main.py
-
-from medical_data_visualizer import draw_cat_plot, draw_heat_map
-import matplotlib.pyplot as plt
-import unittest
-import test_module  # your provided test_module.py for testing
+from time_series_visualizer import draw_line_plot, draw_bar_plot, draw_box_plot
 
 if __name__ == "__main__":
-    # Draw categorical plot
-    cat_fig = draw_cat_plot()
-    cat_fig.savefig("catplot.png")  # save to file
-    plt.close(cat_fig)
+    draw_line_plot()
+    draw_bar_plot()
+    draw_box_plot()
+    print("All plots generated and saved!")
 
-    # Draw heat map
-    heat_fig = draw_heat_map()
-    heat_fig.savefig("heatmap.png")  # save to file
-    plt.close(heat_fig)
+import unittest
+import test_module
 
-    print("Plots generated and saved as 'catplot.png' and 'heatmap.png'.\n")
-
-    # Run unit tests
-    print("Running unit tests...\n")
-    unittest.TextTestRunner().run(unittest.TestLoader().loadTestsFromModule(test_module))
+if __name__ == "__main__":
+    # Run all tests from test_module.py
+    unittest.main()
